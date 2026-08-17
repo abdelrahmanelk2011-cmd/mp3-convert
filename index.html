@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast MP4 to MP3 Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">⚡ Fast & Private</div>
+      <h1>MP4 to <span>MP3</span> Converter</h1>
+      <p>Convert your MP4 videos into high-quality MP3 audio right in your browser.</p>
+    </section>
+
+    <section class="card">
+      <input id="fileInput" type="file" accept="video/mp4,.mp4" hidden>
+      <div id="dropZone" class="drop-zone">
+        <div class="upload-icon">↑</div>
+        <h2>Drop your MP4 here</h2>
+        <p>or</p>
+        <button id="chooseBtn" class="primary">Choose MP4 File</button>
+        <small>MP4 files only</small>
+      </div>
+
+      <div id="filePanel" class="file-panel hidden">
+        <div class="file-info">
+          <div class="file-icon">🎬</div>
+          <div>
+            <strong id="fileName"></strong>
+            <span id="fileSize"></span>
+          </div>
+          <button id="removeBtn" class="remove" aria-label="Remove file">×</button>
+        </div>
+
+        <label for="quality">MP3 quality</label>
+        <select id="quality">
+          <option value="128">128 kbps — Smaller file</option>
+          <option value="192" selected>192 kbps — Recommended</option>
+          <option value="256">256 kbps — High quality</option>
+          <option value="320">320 kbps — Maximum quality</option>
+        </select>
+
+        <button id="convertBtn" class="convert">Convert to MP3</button>
+
+        <div id="progressBox" class="progress-box hidden">
+          <div class="progress-row">
+            <span id="status">Preparing...</span>
+            <span id="percent">0%</span>
+          </div>
+          <div class="progress-track"><div id="progress"></div></div>
+        </div>
+
+        <a id="downloadBtn" class="download hidden" download>⬇ Download MP3</a>
+      </div>
+
+      <p id="error" class="error hidden"></p>
+    </section>
+
+    <p class="privacy">🔒 Your file is processed locally in your browser and is not uploaded to a server.</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
